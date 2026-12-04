@@ -7,7 +7,7 @@ export default {
   data() {
     return {
       games: [],
-      newgames: {
+      newGame: {
         title: "",
         category: "",
         image: "",
@@ -21,11 +21,11 @@ export default {
     },
     async createGames() {
       await postGames(this.newGame);
-      this.loadGames();
+      await this.loadGames();
     },
-    async deleteGames() {
-      await deleteGames();
-      this.loadGames();
+    async removeGames(id) {
+      await deleteGames(id);
+      await this.loadGames();
     },
   },
   mounted() {
@@ -53,22 +53,22 @@ export default {
         <td>{{ game.category }}</td>
         <td><img :src="game.image" :alt="game.name" /></td>
         <td>{{ game.isAvailable }}</td>
-        <td><button>Delete</button></td>
+        <td><button @click="removeGames(game.id)">Delete</button></td>
       </tr>
     </tbody>
   </table>
-  <form v-on:submit.prevent="createGames()">
+  <form v-on:submit.prevent="createGames">
     <label for="title">Title</label>
-    <input v-model="this.newgames.title" type="" name="title" />
+    <input v-model="newGame.title" type="text" name="title" />
 
     <label for="category">Category</label>
-    <input v-model="this.newgames.category" type="" name="category" />
+    <input v-model="newGame.category" type="text" name="category" />
 
     <label for="image">img url</label>
-    <input v-model="this.newgames.image" type="" name="image" />
+    <input v-model="newGame.image" type="text" name="image" />
 
     <label for="isAvailable">Is Available</label>
-    <input v-model="this.newgames.isAvailable" type="" name="isAvailable" />
+    <input v-model="newGame.isAvailable" type="checkbox" name="isAvailable" />
 
     <button type="submit">submit</button>
   </form>
